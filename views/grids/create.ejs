@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> | Robot Vacuum AI</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <%- include('../partials/header') %>
+  
+  <main class="container">
+    <div class="page-header">
+      <h2><i class="fas fa-plus-circle"></i> Create New Grid</h2>
+      <p>Design your vacuum world by setting up the grid, placing obstacles, dirt, and robots</p>
+    </div>
+
+    <div class="grid-creator">
+      <div class="creator-controls">
+        <div class="form-group">
+          <label for="gridName">Grid Name</label>
+          <input type="text" id="gridName" class="form-control" placeholder="My Vacuum World" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="rows">Rows</label>
+            <input type="number" id="rows" class="form-control" min="5" max="30" value="12" required>
+          </div>
+          <div class="form-group">
+            <label for="cols">Columns</label>
+            <input type="number" id="cols" class="form-control" min="5" max="30" value="20" required>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" onclick="generateGrid()">
+          <i class="fas fa-sync"></i> Generate Grid
+        </button>
+
+        <div class="tools">
+          <h3>Tools</h3>
+          <div class="tool-buttons">
+            <button class="tool-btn active" data-tool="obstacle" onclick="selectTool('obstacle')">
+              <i class="fas fa-square"></i> Obstacle
+            </button>
+            <button class="tool-btn" data-tool="dirt" onclick="selectTool('dirt')">
+              <i class="fas fa-circle"></i> Dirt
+            </button>
+            <button class="tool-btn" data-tool="erase" onclick="selectTool('erase')">
+              <i class="fas fa-eraser"></i> Erase
+            </button>
+          </div>
+          <p class="text-small" style="margin-top: 0.5rem; color: #666;">
+            Click cells to place obstacles or dirt
+          </p>
+        </div>
+
+        <div class="robots-panel">
+          <h3><i class="fas fa-robot"></i> Add Robot (Max: 1)</h3>
+          <div id="robotsList" style="margin-bottom: 1rem;"></div>
+          
+          <div style="background: #f0f7ff; padding: 1rem; border-radius: 6px; border-left: 4px solid #2196F3; margin-bottom: 1rem;">
+            <strong style="display: block; margin-bottom: 0.5rem;">How to add the robot:</strong>
+            <ol style="margin: 0; padding-left: 1.5rem; font-size: 0.875rem;">
+              <li>Enter a name below</li>
+              <li>Click "Add Robot" button</li>
+              <li>Click any empty cell on the grid</li>
+            </ol>
+            <p style="margin: 0.5rem 0 0 0; font-size: 0.875rem; color: #666;">
+              ⚠️ Only 1 robot allowed per grid
+            </p>
+          </div>
+          
+          <div class="form-group">
+            <label for="robotName">Robot Name</label>
+            <input type="text" id="robotName" class="form-control" placeholder="My Robot" value="Robot 1">
+          </div>
+          <button class="btn btn-primary btn-block" onclick="addRobotMode()" id="addRobotBtn">
+            <i class="fas fa-plus"></i> Add Robot
+          </button>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-success btn-lg" onclick="saveGrid()">
+            <i class="fas fa-save"></i> Save Grid
+          </button>
+          <button class="btn btn-danger" onclick="clearGrid()">
+            <i class="fas fa-trash"></i> Clear All
+          </button>
+        </div>
+      </div>
+
+      <div class="grid-canvas">
+        <div id="gridContainer"></div>
+        <div class="grid-info">
+          <span><i class="fas fa-square" style="color: #5a6c7d;"></i> Obstacles: <span id="obstacleCount">0</span></span>
+          <span><i class="fas fa-circle" style="color: #4CAF50;"></i> Dirt: <span id="dirtCount">0</span></span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <%- include('../partials/footer') %>
+  
+  <script src="/js/gridCreator.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> | Robot Vacuum AI</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <%- include('../partials/header') %>
+  
+  <main class="container">
+    <div class="page-header">
+      <h2><i class="fas fa-th"></i> All Grids</h2>
+      <a href="/grid/create" class="btn btn-primary">
+        <i class="fas fa-plus"></i> Create New Grid
+      </a>
+    </div>
+
+    <% if (grids.length === 0) { %>
+      <div class="empty-state">
+        <i class="fas fa-inbox fa-3x"></i>
+        <h3>No Grids Yet</h3>
+        <p>Create your first grid to start simulating vacuum cleaning with A* algorithm</p>
+        <a href="/grid/create" class="btn btn-primary">
+          <i class="fas fa-plus"></i> Create Grid
+        </a>
+      </div>
+    <% } else { %>
+      <div class="grid-list">
+        <% grids.forEach(grid => { %>
+          <div class="grid-card">
+            <div class="grid-card-header">
+              <h3><%= grid.name %></h3>
+              <span class="badge"><%= grid.rows %>x<%= grid.cols %></span>
+            </div>
+            <div class="grid-card-body">
+              <div class="grid-stats">
+                <div class="stat">
+                  <i class="fas fa-square"></i>
+                  <span><%= grid.obstacles.length %> Obstacles</span>
+                </div>
+                <div class="stat">
+                  <i class="fas fa-circle"></i>
+                  <span><%= grid.dirtCells.length %> Dirt Cells</span>
+                </div>
+                <div class="stat">
+                  <i class="fas fa-robot"></i>
+                  <span><%= grid.robots.length %> Robots</span>
+                </div>
+              </div>
+              <div class="grid-preview">
+                <!-- Mini preview of the grid -->
+                <canvas id="preview-<%= grid._id %>" width="200" height="120"></canvas>
+              </div>
+            </div>
+            <div class="grid-card-footer">
+              <a href="/grid/<%= grid._id %>" class="btn btn-sm btn-secondary">
+                <i class="fas fa-eye"></i> View
+              </a>
+              <a href="/grid/<%= grid._id %>/simulate" class="btn btn-sm btn-primary">
+                <i class="fas fa-play"></i> Simulate
+              </a>
+              <button class="btn btn-sm btn-danger" onclick="deleteGrid('<%= grid._id %>')">
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
+          </div>
+          <script>
+            // Draw mini preview
+            drawGridPreview('<%= grid._id %>', <%= grid.rows %>, <%= grid.cols %>, 
+              <%- JSON.stringify(grid.obstacles) %>, 
+              <%- JSON.stringify(grid.dirtCells) %>,
+              <%- JSON.stringify(grid.robots) %>);
+          </script>
+        <% }); %>
+      </div>
+    <% } %>
+  </main>
+
+  <%- include('../partials/footer') %>
+  
+  <script src="/js/gridList.js"></script>
+</body>
+</html>

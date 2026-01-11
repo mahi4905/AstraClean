@@ -1,0 +1,181 @@
+===============================================================================
+  ROBOT VACUUM CLEANER AI - INSTALLATION INSTRUCTIONS
+===============================================================================
+
+⚠️  IMPORTANT: You MUST run these commands in order!
+
+===============================================================================
+STEP 1: EXTRACT THE PROJECT
+===============================================================================
+
+Windows:
+  - Right-click on robot-vacuum-ai.zip
+  - Click "Extract All..."
+  - Choose a location
+
+Mac/Linux:
+  unzip robot-vacuum-ai.zip
+  OR
+  tar -xzf robot-vacuum-ai.tar.gz
+
+===============================================================================
+STEP 2: OPEN TERMINAL/COMMAND PROMPT
+===============================================================================
+
+Windows:
+  - Press Windows Key + R
+  - Type: cmd
+  - Press Enter
+
+Mac:
+  - Press Cmd + Space
+  - Type: terminal
+  - Press Enter
+
+Linux:
+  - Press Ctrl + Alt + T
+
+===============================================================================
+STEP 3: NAVIGATE TO PROJECT FOLDER
+===============================================================================
+
+cd path/to/robot-vacuum-ai
+
+Example:
+  Windows: cd C:\Users\YourName\Downloads\robot-vacuum-ai
+  Mac/Linux: cd ~/Downloads/robot-vacuum-ai
+
+Verify you're in the right folder:
+  dir (Windows) or ls (Mac/Linux)
+  
+You should see: package.json, server.js, src, views, public folders
+
+===============================================================================
+STEP 4: INSTALL DEPENDENCIES (REQUIRED!)
+===============================================================================
+
+Run this command:
+
+  npm install
+
+This will:
+  - Download all required packages
+  - Create node_modules folder
+  - Take 1-2 minutes to complete
+
+⚠️  WAIT until you see "added X packages" before continuing!
+
+===============================================================================
+STEP 5: START MONGODB
+===============================================================================
+
+Open a NEW terminal/command prompt window (keep the first one open!)
+
+Windows:
+  net start MongoDB
+
+Mac:
+  brew services start mongodb-community
+
+Linux:
+  sudo systemctl start mongod
+
+⚠️  If MongoDB is not installed, download from:
+    https://www.mongodb.com/try/download/community
+
+===============================================================================
+STEP 6: START THE APPLICATION
+===============================================================================
+
+Go back to your FIRST terminal window (in robot-vacuum-ai folder)
+
+Run:
+
+  npm start
+
+You should see:
+  ==================================================
+  🤖 Robot Vacuum Cleaner AI - A* Algorithm
+  ==================================================
+  ✓ MongoDB Connected Successfully
+  ✓ Server running on http://localhost:3000
+  ==================================================
+
+===============================================================================
+STEP 7: OPEN YOUR BROWSER
+===============================================================================
+
+Open your web browser and go to:
+
+  http://localhost:3000
+
+You should see the Robot Vacuum AI homepage!
+
+===============================================================================
+TROUBLESHOOTING
+===============================================================================
+
+Error: "Cannot find module 'express'"
+  → You skipped Step 4! Run: npm install
+
+Error: "MongoDB connection failed"
+  → MongoDB is not running. Run Step 5 again.
+
+Error: "npm: command not found"
+  → Node.js is not installed. Download from: https://nodejs.org/
+
+Error: "Port 3000 already in use"
+  → Another program is using port 3000
+  → Edit .env file and change PORT=3000 to PORT=3001
+  → Then access: http://localhost:3001
+
+For detailed help, see: TROUBLESHOOTING.md
+
+===============================================================================
+QUICK REFERENCE
+===============================================================================
+
+To start the application (after initial setup):
+
+1. Start MongoDB:
+   Windows: net start MongoDB
+   Mac: brew services start mongodb-community
+   Linux: sudo systemctl start mongod
+
+2. In project folder, run:
+   npm start
+
+3. Open browser:
+   http://localhost:3000
+
+To stop the application:
+  Press Ctrl + C in the terminal
+
+===============================================================================
+OPTIONAL: LOAD SAMPLE DATA
+===============================================================================
+
+After installation, you can load pre-configured sample grids:
+
+  npm run seed
+
+This creates 4 example grids you can immediately simulate!
+
+===============================================================================
+VERIFICATION
+===============================================================================
+
+Run diagnostic check:
+
+  npm run check
+
+This will verify everything is set up correctly.
+
+===============================================================================
+
+Need more help? Check these files:
+  - TROUBLESHOOTING.md (detailed solutions)
+  - QUICKSTART.md (step-by-step guide)
+  - README.md (full documentation)
+
+===============================================================================

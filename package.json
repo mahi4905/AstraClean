@@ -1,0 +1,33 @@
+{
+  "name": "robot-vacuum-ai",
+  "version": "1.0.0",
+  "description": "Robot Vacuum Cleaner AI using A* Search Algorithm",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "seed": "node src/utils/seed.js",
+    "check": "node check.js"
+  },
+  "keywords": [
+    "AI",
+    "A-star",
+    "pathfinding",
+    "vacuum",
+    "MERN"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "mongoose": "^8.0.3",
+    "ejs": "^3.1.9",
+    "dotenv": "^16.3.1",
+    "body-parser": "^1.20.2",
+    "method-override": "^3.0.0",
+    "morgan": "^1.10.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}

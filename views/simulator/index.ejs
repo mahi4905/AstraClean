@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> | Robot Vacuum AI</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <%- include('../partials/header') %>
+  
+  <main class="container-fluid">
+    <div class="simulator-layout">
+      <!-- Left Panel - Controls -->
+      <div class="simulator-panel">
+        <div class="panel-section">
+          <h3><i class="fas fa-info-circle"></i> Grid Info</h3>
+          <div class="info-item">
+            <strong>Name:</strong> <%= grid.name %>
+          </div>
+          <div class="info-item">
+            <strong>Size:</strong> <%= grid.rows %> x <%= grid.cols %>
+          </div>
+          <div class="info-item">
+            <strong>Obstacles:</strong> <%= grid.obstacles.length %>
+          </div>
+          <div class="info-item">
+            <strong>Dirt Cells:</strong> <%= grid.dirtCells.length %>
+          </div>
+          <div class="info-item">
+            <strong>Robots:</strong> <%= grid.robots.length %>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <h3><i class="fas fa-robot"></i> Robots</h3>
+          <div id="robotsInfo">
+            <% grid.robots.forEach((robot, index) => { %>
+              <div class="robot-info-card" style="border-left: 4px solid <%= robot.color %>">
+                <div class="robot-name">
+                  <i class="fas fa-robot" style="color: <%= robot.color %>"></i>
+                  <%= robot.name %>
+                </div>
+                <div class="robot-position">
+                  Start: (<%= robot.startPosition.row %>, <%= robot.startPosition.col %>)
+                </div>
+              </div>
+            <% }); %>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <h3><i class="fas fa-cogs"></i> Simulation Controls</h3>
+          <button class="btn btn-primary btn-block" id="runSimulation">
+            <i class="fas fa-play"></i> Run Simulation
+          </button>
+          <button class="btn btn-secondary btn-block" id="stepForward" disabled>
+            <i class="fas fa-step-forward"></i> Step Forward
+          </button>
+          <button class="btn btn-secondary btn-block" id="resetSimulation" disabled>
+            <i class="fas fa-redo"></i> Reset
+          </button>
+          
+          <div class="form-group mt-3">
+            <label for="speedControl">
+              <i class="fas fa-tachometer-alt"></i> Animation Speed
+            </label>
+            <input type="range" id="speedControl" class="form-range" min="1" max="10" value="5">
+            <div class="speed-labels">
+              <span>Slow</span>
+              <span>Fast</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <h3><i class="fas fa-chart-bar"></i> Statistics</h3>
+          <div id="statistics">
+            <div class="stat-item">
+              <span class="stat-label">Total Steps:</span>
+              <span class="stat-value" id="totalSteps">-</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Cells Cleaned:</span>
+              <span class="stat-value" id="cellsCleaned">-</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Execution Time:</span>
+              <span class="stat-value" id="executionTime">-</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Status:</span>
+              <span class="stat-value" id="status">Ready</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <h3><i class="fas fa-book"></i> Algorithm Info</h3>
+          <div class="algorithm-info">
+            <p><strong>A* Search Algorithm</strong></p>
+            <p class="text-small">
+              f(n) = g(n) + h(n)<br>
+              • g(n): Cost from start<br>
+              • h(n): Manhattan distance to goal<br>
+              • Finds optimal path to nearest dirt
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center - Grid Visualization -->
+      <div class="simulator-main">
+        <div class="grid-container-wrapper">
+          <canvas id="gridCanvas"></canvas>
+        </div>
+        
+        <div class="simulation-progress">
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="progress-text" id="progressText">Ready to simulate</div>
+        </div>
+
+        <div class="legend">
+          <h4>Legend</h4>
+          <div class="legend-items">
+            <div class="legend-item">
+              <span class="legend-color" style="background: #fff; border: 1px solid #ddd;"></span>
+              <span>Clean Cell</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-color" style="background: #5a6c7d;"></span>
+              <span>Obstacle</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-color" style="background: #4CAF50; border-radius: 50%;"></span>
+              <span>Dirt</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-color robot-icon" style="background: #ff5252; border-radius: 50%;"></span>
+              <span>Robot</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-color" style="background: rgba(33, 150, 243, 0.3);"></span>
+              <span>Path</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Panel - Path Details -->
+      <div class="simulator-panel">
+        <div class="panel-section">
+          <h3><i class="fas fa-route"></i> Path Details</h3>
+          <div id="pathDetails" class="path-details-scroll">
+            <p class="text-muted">Run simulation to see path details</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <%- include('../partials/footer') %>
+  
+  <script>
+    const GRID_DATA = <%- JSON.stringify(grid) %>;
+  </script>
+  <script src="/js/simulator.js"></script>
+</body>
+</html>
